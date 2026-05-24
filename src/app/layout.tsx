@@ -7,8 +7,8 @@ import { ViewTransitions } from "next-view-transitions"
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
-import Navbar from "@/components/Navbar"
-import Footer from "@/components/Footer"
+import SiteChrome from "@/components/SiteChrome"
+import { Toaster } from "@/components/ui/sonner"
 import { cn } from "@/lib/utils"
 import "./globals.css"
 
@@ -51,15 +51,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
           >
             Skip to content
           </a>
-          <Navbar />
-          <div id="main-content" tabIndex={-1} className="min-h-screen">
-            {children}
-          </div>
-          <Footer />
-
-          <div className="fixed left-[calc((100vw-1280px)/2)] top-0 h-screen border-l border-dashed border-neutral-100/15" />
-          <div className="fixed right-[calc((100vw-1280px)/2)] top-0 h-screen border-l border-dashed border-neutral-100/15" />
-
+          <SiteChrome>{children}</SiteChrome>
+          <Toaster />
           <Analytics />
           <SpeedInsights />
         </body>

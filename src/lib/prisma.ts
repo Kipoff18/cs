@@ -16,9 +16,10 @@ if (process.env.NODE_ENV === "production") {
   prisma = global.prisma
 }
 
-prisma.$connect().catch((err) => {
-  console.error("Failed to connect to database:", err)
-  process.exit(1)
-})
+if (process.env.NODE_ENV !== "test" && !process.env.VITEST) {
+  prisma.$connect().catch((err) => {
+    console.error("Failed to connect to database:", err)
+  })
+}
 
 export default prisma

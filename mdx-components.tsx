@@ -154,7 +154,10 @@ const components: MDXComponents = {
     />
   ),
   td: (props: any) => (
-    <td className="border border-neutral-500 px-4 py-2 text-center align-middle" {...props} />
+    <td
+      className="border border-neutral-500 px-4 py-2 text-center align-middle"
+      {...props}
+    />
   ),
   hr: (props: any) => (
     <hr className="my-12 border-dashed opacity-50" {...props} />

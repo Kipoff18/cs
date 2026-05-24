@@ -14,13 +14,14 @@ model Post {
 }
 
 model Comment {
-  id        Int      @id @default(autoincrement())
+  id        Int             @id @default(autoincrement())
   content   String
   postSlug  String
-  createdAt DateTime @default(now())
+  createdAt DateTime        @default(now())
   userId    String
-  post      Post     @relation(fields: [postSlug], references: [slug])
-  user      BlogUser @relation(fields: [userId], references: [id])
+  post      Post            @relation(fields: [postSlug], references: [slug])
+  user      BlogUser        @relation(fields: [userId], references: [id])
+  reports   CommentReport[]
 }
 
 model BlogUser {
@@ -101,4 +102,74 @@ enum JobType {
   CONTRACT
   FREELANCE
   INTERNSHIP
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  MODERATOR
+  ANALYST
+}
+
+enum CommentReportStatus {
+  PENDING
+  RESOLVED
+  DISMISSED
+}
+
+model AdminUser {
+  id          String    @id @default(cuid())
+  email       String    @unique
+  name        String
+  passwordHash String
+  role        AdminRole @default(MODERATOR)
+  createdAt   DateTime  @default(now())
+  lastLoginAt DateTime?
+  auditLogs   AuditLog[]
+}
+
+model BlockedUser {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  reason    String
+  blockedBy String
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id         String    @id @default(cuid())
+  adminId    String
+  action     String
+  entityType String
+  entityId   String?
+  details    Json?
+  createdAt  DateTime  @default(now())
+  admin      AdminUser @relation(fields: [adminId], references: [id])
+
+  @@index([adminId])
+  @@index([entityType])
+  @@index([createdAt])
+}
+
+model CommentReport {
+  id          String              @id @default(cuid())
+  commentId   Int
+  reporterId  String?
+  reason      String
+  status      CommentReportStatus @default(PENDING)
+  resolvedBy  String?
+  resolution  String?
+  createdAt   DateTime            @default(now())
+  resolvedAt  DateTime?
+  comment     Comment             @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([commentId])
+}
+
+model BlogPostMeta {
+  slug        String   @id
+  published   Boolean  @default(true)
+  coverImage  String?
+  updatedAt   DateTime @updatedAt
+  updatedBy   String?
 }

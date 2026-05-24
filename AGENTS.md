@@ -40,20 +40,45 @@ npm run db-create    # Create and push database schema
 
 ### Testing
 
-**Note**: This project currently does not have automated tests configured. When adding tests:
-
-1. Install a testing framework like Jest or Vitest
-2. Add test scripts to `package.json`
-3. Create tests in `__tests__/` directories or alongside components with `.test.tsx` extension
-4. Use `npm run test` or `npm run test:watch` for running tests
-
-For running a single test file (once testing is set up):
+Tests use **Vitest**. Admin auth, permissions, and rate-limiting have unit tests in `src/lib/admin/__tests__/`.
 
 ```bash
-npm run test -- path/to/test/file.test.tsx
-# or
-npx jest path/to/test/file.test.tsx
+npm run test              # Run all tests once
+npm run test:watch        # Watch mode
+npm run test -- src/lib/admin/__tests__/auth.test.ts   # Single file
 ```
+
+Puppeteer is available for browser/E2E tests (start dev server, open URL, assert DOM). No E2E suite is wired yet; add under `e2e/` when needed.
+
+### Admin Panel
+
+Separate auth from Clerk. Admins log in at `/admin/login` with email/password (JWT in `admin_session` cookie).
+
+```bash
+npm run migrate           # Apply AdminUser, AuditLog, etc. migrations
+npm run seed:admin        # Create first SUPER_ADMIN (set ADMIN_EMAIL, ADMIN_PASSWORD)
+```
+
+**Required env vars:**
+
+- `ADMIN_JWT_SECRET` — signs admin session JWTs (falls back to `CLERK_SECRET_KEY` if unset)
+- `DATABASE_URL` — PostgreSQL
+- `RESEND_API_KEY`, `RESEND_FROM_EMAIL` — optional; job approval emails
+- `GITHUB_TOKEN` — optional; higher GitHub API rate limits for tool sync
+
+**Roles:** `SUPER_ADMIN`, `MODERATOR`, `ANALYST` — see `src/lib/admin/types.ts`
+
+**API routes:** `/api/admin/*` (login, jobs, comments, tools, analytics, users, blog)
+
+**UI routes:** `/admin`, `/admin/jobs`, `/admin/comments`, `/admin/tools`, `/admin/blog`, `/admin/analytics`, `/admin/users`
+
+Blog MDX create/edit writes to `src/app/blog/` — read-only filesystem on Vercel; use locally or external storage in production.
+
+### Environment (local dev)
+
+- **OS**: Windows 10/11, macOS, or Linux
+- **Node**: 20.x recommended
+- **Shell**: PowerShell on Windows — use `;` instead of `&&` to chain commands
 
 ## Code Style Guidelines
 

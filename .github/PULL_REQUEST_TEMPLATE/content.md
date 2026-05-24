@@ -1,6 +1,7 @@
 # Content Update
 
 ## Content Type
+
 - [ ] New blog post
 - [ ] Blog post update
 - [ ] Tool data addition/update
@@ -8,9 +9,11 @@
 - [ ] Copy/text changes
 
 ## Content Details
+
 Brief description of the content being added or updated.
 
 ## Blog Post Checklist (if applicable)
+
 - [ ] SEO-optimized title and meta description
 - [ ] Proper heading structure (H1, H2, H3)
 - [ ] Images optimized and include alt text
@@ -20,6 +23,7 @@ Brief description of the content being added or updated.
 - [ ] Proofreading completed
 
 ## Tool Data Checklist (if applicable)
+
 - [ ] Tool information is accurate and up-to-date
 - [ ] All required fields completed
 - [ ] Logo/image properly sized and optimized
@@ -28,6 +32,7 @@ Brief description of the content being added or updated.
 - [ ] Links verified and working
 
 ## SEO Considerations
+
 - [ ] Meta title optimized (under 60 characters)
 - [ ] Meta description compelling (under 160 characters)
 - [ ] URL slug is SEO-friendly
@@ -35,6 +40,7 @@ Brief description of the content being added or updated.
 - [ ] Schema markup considered (if applicable)
 
 ## Quality Assurance
+
 - [ ] Content follows brand voice and style guide
 - [ ] Grammar and spelling checked
 - [ ] Links tested and working
@@ -42,7 +48,9 @@ Brief description of the content being added or updated.
 - [ ] Content is accessible (alt text, proper contrast)
 
 ## Related Issues
+
 Closes #issue_number
 
 ## Additional Notes
+
 Any specific context about the content or special considerations.
